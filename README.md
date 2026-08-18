@@ -2,6 +2,9 @@
 
 Orbit is a **Personal Operating System** that connects your work, goals, health, and time into one living gravitational system — so you can see what actually deserves your attention.
 
+🚀 **Live Deployment:** [https://orbit-os-eta.vercel.app/](https://orbit-os-eta.vercel.app/)  
+📦 **GitHub Repository:** [https://github.com/aryansingh0059/ACDYON](https://github.com/aryansingh0059/ACDYON)
+
 ---
 
 ## 🎨 Memphis / Postmodern Design System
