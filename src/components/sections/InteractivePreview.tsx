@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { LIFE_AREAS, FOCUS_SCORE, type LifeAreaId } from '../../data/orbit';
+import React, { useState, useRef } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { LIFE_AREAS, type LifeAreaId } from '../../data/orbit';
 import { AnimatedReveal } from '../ui/AnimatedReveal';
 
 /**
@@ -20,8 +21,7 @@ export const InteractivePreview: React.FC = () => {
       }}
     >
       <div className="container-orbit">
-        {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+        <div style={{ maxWidth: '680px', marginInline: 'auto', textAlign: 'center', marginBottom: '3rem' }}>
           <AnimatedReveal>
             <div
               style={{
@@ -41,73 +41,99 @@ export const InteractivePreview: React.FC = () => {
                 color: '#FFFFFF',
               }}
             >
-              Product Preview
+              Interactive Preview
             </div>
           </AnimatedReveal>
 
           <AnimatedReveal delay={80}>
-            <h2 id="preview-heading" className="text-section-heading" style={{ marginTop: '1.25rem' }}>
-              What your week{' '}
+            <h2
+              id="preview-heading"
+              className="text-section-heading"
+              style={{ marginTop: '1.25rem' }}
+            >
+              What a week looks like{' '}
               <span
                 className="marker-highlight"
                 style={{
                   // @ts-expect-error CSS variable assignment
-                  '--highlight-color': 'var(--accent-mustard)',
-                  '--highlight-rot': '1.5deg',
+                  '--highlight-color': 'var(--accent-teal)',
+                  '--highlight-rot': '-1.5deg',
+                  color: '#FFFFFF',
                 }}
               >
-                looks like in Orbit
+                in Orbit.
               </span>
             </h2>
           </AnimatedReveal>
 
           <AnimatedReveal delay={160}>
-            <p className="text-body-lg" style={{ maxWidth: '46ch', marginInline: 'auto', marginTop: '1rem' }}>
-              An interactive demonstration of the Orbit console. All data shown is sample data.
+            <p className="text-body-lg" style={{ marginTop: '1rem' }}>
+              Select any life plane to see how Orbit synthesizes tasks, habits, and focus into a single balanced picture.
             </p>
           </AnimatedReveal>
         </div>
 
-        {/* Product Card Screen */}
-        <AnimatedReveal>
-          <ProductConsoleCard />
+        {/* Product Console Component */}
+        <AnimatedReveal delay={240}>
+          <ProductConsole />
         </AnimatedReveal>
 
-        <AnimatedReveal delay={200}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.5rem',
-              marginTop: '1.75rem',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              color: 'var(--ink-muted)',
-            }}
-          >
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--accent-mustard)', border: '1.5px solid var(--ink)' }} />
-            <span>Interactive demonstration · Sample workspace telemetry</span>
-          </div>
-        </AnimatedReveal>
+        {/* Honest Demo Disclaimer */}
+        <div
+          style={{
+            textAlign: 'center',
+            marginTop: '1.5rem',
+            fontSize: '0.75rem',
+            fontFamily: 'var(--font-body)',
+            fontWeight: 700,
+            color: 'var(--ink-muted)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.4rem',
+          }}
+        >
+          <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--accent-mustard)', border: '1px solid var(--ink)' }} />
+          <span>Interactive demonstration · Sample workspace telemetry</span>
+        </div>
       </div>
     </section>
   );
 };
 
-// ─── Product Console Card ───────────────────────────────────────────────────
+// ─── Memphis Product Console ────────────────────────────────────────────────
 
-const ProductConsoleCard: React.FC = () => {
+const ALLOCATIONS: Record<LifeAreaId, { pct: number; color: string }> = {
+  work: { pct: 38, color: 'var(--accent-sky)' },
+  study: { pct: 20, color: 'var(--accent-teal)' },
+  health: { pct: 16, color: 'var(--accent-coral)' },
+  personal: { pct: 12, color: 'var(--accent-mustard)' },
+  projects: { pct: 8, color: 'var(--accent-violet)' },
+  goals: { pct: 6, color: 'var(--accent-teal)' },
+};
+
+const ProductConsole: React.FC = () => {
   const [activeArea, setActiveArea] = useState<LifeAreaId>('work');
+  const scrollRef = useRef<HTMLDivElement | null>(null);
   const activeData = LIFE_AREAS.find((a) => a.id === activeArea)!;
 
-  const ALLOCATIONS: Record<LifeAreaId, { pct: number; color: string }> = {
-    work: { pct: 38, color: 'var(--accent-sky)' },
-    study: { pct: 20, color: 'var(--accent-teal)' },
-    health: { pct: 16, color: 'var(--accent-coral)' },
-    personal: { pct: 12, color: 'var(--accent-mustard)' },
-    projects: { pct: 8, color: 'var(--accent-violet)' },
-    goals: { pct: 6, color: 'var(--accent-teal)' },
+  const scrollLeft = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: -140, behavior: 'smooth' });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: 140, behavior: 'smooth' });
+    }
+  };
+
+  const selectArea = (id: LifeAreaId, el?: HTMLElement | null) => {
+    setActiveArea(id);
+    if (el && scrollRef.current) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
   };
 
   return (
@@ -115,6 +141,7 @@ const ProductConsoleCard: React.FC = () => {
       className="product-card-container"
       style={{
         maxWidth: '920px',
+        width: '100%',
         marginInline: 'auto',
         backgroundColor: '#FFFFFF',
         border: '3px solid var(--ink)',
@@ -212,19 +239,76 @@ const ProductConsoleCard: React.FC = () => {
             display: 'flex',
             flexDirection: 'column',
             gap: '0.35rem',
+            minWidth: 0,
+            width: '100%',
           }}
         >
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.6875rem', fontWeight: 800, color: 'var(--ink-muted)', padding: '0 0.5rem', marginBottom: '0.5rem' }}>
-            LIFE PLANES
+          {/* Section Header with Arrows on Mobile */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 0.25rem', marginBottom: '0.5rem' }}>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.6875rem', fontWeight: 800, color: 'var(--ink-muted)' }}>
+              LIFE PLANES (6)
+            </span>
+            <div className="mobile-nav-arrows" style={{ display: 'none', alignItems: 'center', gap: '0.35rem' }}>
+              <button
+                type="button"
+                onClick={scrollLeft}
+                aria-label="Scroll life planes left"
+                style={{
+                  width: '24px',
+                  height: '24px',
+                  borderRadius: '6px',
+                  border: '1.5px solid var(--ink)',
+                  backgroundColor: '#FFFFFF',
+                  color: 'var(--ink)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '1px 1px 0 var(--ink)',
+                  padding: 0,
+                }}
+              >
+                <ChevronLeft size={14} strokeWidth={3} />
+              </button>
+              <button
+                type="button"
+                onClick={scrollRight}
+                aria-label="Scroll life planes right"
+                style={{
+                  width: '24px',
+                  height: '24px',
+                  borderRadius: '6px',
+                  border: '1.5px solid var(--ink)',
+                  backgroundColor: '#FFFFFF',
+                  color: 'var(--ink)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '1px 1px 0 var(--ink)',
+                  padding: 0,
+                }}
+              >
+                <ChevronRight size={14} strokeWidth={3} />
+              </button>
+            </div>
           </div>
-          <div className="product-nav-items">
+
+          {/* Horizontally Scrollable Life Planes List */}
+          <div
+            ref={scrollRef}
+            className="product-nav-items"
+            tabIndex={0}
+            role="region"
+            aria-label="Scrollable life planes navigation"
+          >
             {LIFE_AREAS.map((area) => {
               const isSelected = activeArea === area.id;
               const color = ALLOCATIONS[area.id].color;
               return (
                 <button
                   key={area.id}
-                  onClick={() => setActiveArea(area.id)}
+                  onClick={(e) => selectArea(area.id, e.currentTarget)}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -239,6 +323,7 @@ const ProductConsoleCard: React.FC = () => {
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
                     width: '100%',
+                    flexShrink: 0,
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -257,60 +342,31 @@ const ProductConsoleCard: React.FC = () => {
         </nav>
 
         {/* Main Telemetry & Priority Tasks Panel */}
-        <div style={{ padding: 'clamp(1.25rem, 3vw, 2rem)', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <div style={{ padding: 'clamp(1.25rem, 3vw, 2rem)', display: 'flex', flexDirection: 'column', gap: '1.5rem', minWidth: 0 }}>
 
-          {/* Header Row */}
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-            <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.6875rem', fontWeight: 800, color: 'var(--ink-muted)', letterSpacing: '0.08em' }}>
-                THIS WEEK
-              </div>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', fontWeight: 800, color: 'var(--ink)', margin: '0.2rem 0' }}>
-                {activeData.label}
-              </h3>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.875rem', fontWeight: 500, color: 'var(--ink-secondary)', margin: 0 }}>
-                {activeData.summary}
-              </p>
+          {/* Area Overview */}
+          <div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', fontWeight: 800, color: 'var(--ink-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              THIS WEEK
             </div>
-
-            {/* Focus Score Tile */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.75rem',
-                padding: '0.5rem 0.875rem',
-                backgroundColor: 'var(--accent-mustard)',
-                border: '2.5px solid var(--ink)',
-                borderRadius: '12px',
-                boxShadow: '4px 4px 0 var(--ink)',
-              }}
-            >
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 800, color: 'var(--ink)' }}>
-                {FOCUS_SCORE}
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.625rem', fontWeight: 800, color: 'var(--ink)' }}>
-                  FOCUS SCORE
-                </span>
-                <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.6875rem', fontWeight: 700, color: 'var(--ink-secondary)' }}>
-                  Optimal Load
-                </span>
-              </div>
-            </div>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3vw, 2.25rem)', fontWeight: 800, color: 'var(--ink)', margin: '0.25rem 0 0.5rem' }}>
+              {activeData.label}
+            </h3>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.9375rem', fontWeight: 600, color: 'var(--ink-secondary)', margin: 0 }}>
+              {activeData.summary}
+            </p>
           </div>
 
-          {/* What Matters Now Box */}
+          {/* Focal Tasks Stack */}
           <div
             style={{
-              padding: '1.25rem',
               backgroundColor: 'var(--card-subtle)',
-              border: '2.5px solid var(--ink)',
-              borderRadius: '14px',
-              boxShadow: '4px 4px 0 var(--ink)',
+              border: '2px solid var(--ink)',
+              borderRadius: '16px',
+              padding: '1.25rem',
             }}
           >
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', fontWeight: 800, color: 'var(--ink)', letterSpacing: '0.08em', marginBottom: '0.875rem' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', fontWeight: 800, color: 'var(--ink)', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.875rem' }}>
               WHAT MATTERS NOW
             </div>
 
@@ -319,34 +375,38 @@ const ProductConsoleCard: React.FC = () => {
                 <div
                   key={task.id}
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem',
-                    padding: '0.75rem 1rem',
                     backgroundColor: '#FFFFFF',
                     border: '2px solid var(--ink)',
                     borderRadius: '10px',
-                    boxShadow: idx === 0 ? '3px 3px 0 var(--ink)' : 'none',
+                    padding: '0.75rem 1rem',
+                    boxShadow: '2px 2px 0 var(--ink)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
                   }}
                 >
-                  <span
-                    style={{
-                      width: '10px',
-                      height: '10px',
-                      borderRadius: '50%',
-                      backgroundColor: ALLOCATIONS[activeArea].color,
-                      border: '1.5px solid var(--ink)',
-                      flexShrink: 0,
-                    }}
-                  />
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.875rem', fontWeight: 800, color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {task.title}
-                    </div>
-                    <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', fontWeight: 600, color: 'var(--ink-muted)', marginTop: '0.1rem' }}>
-                      {task.type} {task.time ? `· ${task.time}` : ''}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <span
+                      style={{
+                        width: '10px',
+                        height: '10px',
+                        borderRadius: '50%',
+                        backgroundColor: ALLOCATIONS[activeArea].color,
+                        border: '1.5px solid var(--ink)',
+                        flexShrink: 0,
+                      }}
+                    />
+                    <div>
+                      <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.875rem', fontWeight: 800, color: 'var(--ink)' }}>
+                        {task.title}
+                      </div>
+                      <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', fontWeight: 600, color: 'var(--ink-muted)', marginTop: '0.1rem' }}>
+                        {task.type} {task.time ? `· ${task.time}` : ''}
+                      </div>
                     </div>
                   </div>
+
                   {idx === 0 && (
                     <span
                       style={{
@@ -374,34 +434,73 @@ const ProductConsoleCard: React.FC = () => {
       <style>{`
         .product-console-grid {
           display: grid;
-          grid-template-columns: 200px 1fr;
+          grid-template-columns: 210px 1fr;
           min-height: 400px;
+          min-width: 0;
+          width: 100%;
         }
 
         .product-nav-items {
           display: flex;
           flex-direction: column;
           gap: 0.35rem;
+          min-width: 0;
         }
 
         @media (max-width: 720px) {
           .product-console-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: 100%;
+            display: flex;
+            flex-direction: column;
           }
           .product-console-nav {
             border-right: none !important;
             border-bottom: 3px solid var(--ink);
             padding: 0.75rem 1rem !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            overflow: hidden !important;
+          }
+          .mobile-nav-arrows {
+            display: flex !important;
           }
           .product-nav-items {
-            flex-direction: row;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 0.25rem;
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 0.5rem !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+            touch-action: pan-x !important;
+            padding-bottom: 0.75rem !important;
+            padding-top: 0.25rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            scrollbar-width: thin !important;
+            scrollbar-color: var(--accent-mustard) rgba(23, 20, 13, 0.12) !important;
+          }
+          .product-nav-items::-webkit-scrollbar {
+            height: 8px !important;
+            display: block !important;
+          }
+          .product-nav-items::-webkit-scrollbar-track {
+            background: rgba(23, 20, 13, 0.08) !important;
+            border-radius: 6px !important;
+            margin: 0 4px !important;
+          }
+          .product-nav-items::-webkit-scrollbar-thumb {
+            background: var(--accent-mustard) !important;
+            border: 2px solid var(--ink) !important;
+            border-radius: 6px !important;
           }
           .product-nav-items button {
-            flex-shrink: 0;
+            flex-shrink: 0 !important;
             width: auto !important;
+            white-space: nowrap !important;
+            padding: 0.45rem 0.85rem !important;
+            gap: 0.6rem !important;
+            min-width: max-content !important;
           }
         }
       `}</style>

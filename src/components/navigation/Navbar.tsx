@@ -31,9 +31,10 @@ export const Navbar: React.FC = () => {
           left: 0,
           right: 0,
           zIndex: 100,
-          backgroundColor: scrolled ? 'rgba(245, 239, 226, 0.94)' : 'var(--bg)',
+          backgroundColor: 'var(--bg)',
           borderBottom: scrolled ? '3px solid var(--ink)' : '3px solid transparent',
-          transition: 'background-color 0.2s ease, border-color 0.2s ease',
+          boxShadow: scrolled ? '0 4px 0 rgba(23, 20, 13, 0.06)' : 'none',
+          transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
         }}
       >
         <div
