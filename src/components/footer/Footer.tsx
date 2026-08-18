@@ -63,10 +63,11 @@ export const Footer: React.FC = () => {
             <a href="#capabilities" className="memphis-nav-link">Orbit</a>
             <a href="#philosophy" className="memphis-nav-link">Principles</a>
             <a
-              href="https://github.com"
+              href="https://github.com/aryansingh0059/ACDYON"
               target="_blank"
               rel="noopener noreferrer"
               className="memphis-nav-link"
+              aria-label="View Orbit source code on GitHub"
             >
               GitHub ↗
             </a>
