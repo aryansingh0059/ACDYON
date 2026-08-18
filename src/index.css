@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ORBIT — BOLD MEMPHIS / POSTMODERN DESIGN SYSTEM
+   Warm cream background · Thick black outlines · Hard offset shadows
+   Saturated flat fills · Bricolage Grotesque + DM Sans
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --bg:              #F5EFE2;
+    --card-bg:         #FFFFFF;
+    --card-subtle:     #FAF6EE;
+    --dark-section-bg: #17140D;
+
+    /* Text / Ink */
+    --ink:             #17140D;
+    --ink-secondary:   #4A4437;
+    --ink-muted:       #7A7263;
+    --ink-light:       #F5EFE2;
+
+    /* Saturated Memphis Palette (Flat Fills Only — NO GRADIENTS) */
+    --accent-teal:    #12B3A4;
+    --accent-coral:   #FF5B57;
+    --accent-mustard: #FFC531;
+    --accent-violet:  #6B5BE6;
+    --accent-sky:     #3AA0FF;
+
+    /* Life Area Plane Colors */
+    --orbit-work:     #3AA0FF;
+    --orbit-study:    #12B3A4;
+    --orbit-health:   #FF5B57;
+    --orbit-personal: #FFC531;
+    --orbit-projects: #6B5BE6;
+    --orbit-goals:    #12B3A4;
+
+    /* Typography */
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-body:    'DM Sans', system-ui, -apple-system, sans-serif;
+
+    /* Borders & Hard Offset Shadows */
+    --border-thick: 3px solid #17140D;
+    --border-thin:  2px solid #17140D;
+    --shadow-hard-lg: 8px 8px 0 #17140D;
+    --shadow-hard-md: 5px 5px 0 #17140D;
+    --shadow-hard-sm: 3px 3px 0 #17140D;
+
+    /* Spacing */
+    --section-gap: clamp(4rem, 8vw, 7rem);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  section {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Focus rings */
+  :focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--accent-mustard);
+    color: var(--ink);
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY SCALE
+   ============================================================ */
+@layer base {
+  .text-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.5vw + 0.5rem, 4.75rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .text-section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw + 0.5rem, 3.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .text-card-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .text-body-lg {
+    font-family: var(--font-body);
+    font-size: clamp(1.0625rem, 1.2vw + 0.5rem, 1.25rem);
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .text-body {
+    font-family: var(--font-body);
+    font-size: clamp(0.9375rem, 0.8vw + 0.5rem, 1.0625rem);
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+}
+
+/* ============================================================
+   MEMPHIS UTILITIES & BUTTONS
+   ============================================================ */
+@layer components {
+  .container-orbit {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .section-gap {
+    padding-block: var(--section-gap);
+  }
+
+  /* Memphis Primary Button (Coral) */
+  .btn-memphis-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.875rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background-color: var(--accent-coral);
+    border: 3px solid var(--ink);
+    border-radius: 100px;
+    box-shadow: 8px 8px 0 var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .btn-memphis-primary:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .btn-memphis-primary:active {
+    transform: translate(6px, 6px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  /* Memphis Secondary Button (White) */
+  .btn-memphis-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.875rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+    background-color: #FFFFFF;
+    border: 3px solid var(--ink);
+    border-radius: 100px;
+    box-shadow: 8px 8px 0 var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .btn-memphis-secondary:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .btn-memphis-secondary:active {
+    transform: translate(6px, 6px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  /* Memphis Nav Pill Button (Teal) */
+  .btn-memphis-teal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.5rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background-color: var(--accent-teal);
+    border: 3px solid var(--ink);
+    border-radius: 100px;
+    box-shadow: 5px 5px 0 var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-memphis-teal:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* Memphis Card Container */
+  .card-memphis {
+    background-color: var(--card-bg);
+    border: 3px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-memphis-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+
+  /* Marker Highlight Tag for Words */
+  .marker-highlight {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.25em;
+    z-index: 1;
+    white-space: nowrap;
+  }
+
+  .marker-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 10% -4px 6% -4px;
+    background-color: var(--highlight-color, var(--accent-mustard));
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    z-index: -1;
+    transform: rotate(var(--highlight-rot, -1.5deg));
+  }
+}
+
+/* ============================================================
+   CONFETTI & SHAPE ANIMATIONS (Pure CSS — No JS for decorative)
+   ============================================================ */
+@keyframes memphis-drift {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-8px) rotate(4deg); }
+}
+
+@keyframes memphis-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes memphis-bob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes memphis-sway {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  50%       { transform: translateX(6px) rotate(-3deg); }
+}
+
+.anim-drift { animation: memphis-drift 7s ease-in-out infinite; }
+.anim-spin-slow { animation: memphis-spin 28s linear infinite; }
+.anim-bob { animation: memphis-bob 5s ease-in-out infinite; }
+.anim-sway { animation: memphis-sway 6s ease-in-out infinite; }
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .anim-drift,
+  .anim-spin-slow,
+  .anim-bob,
+  .anim-sway {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
